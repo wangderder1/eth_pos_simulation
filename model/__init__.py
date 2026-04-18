@@ -1,0 +1,77 @@
+"""Model assembly for the Ethereum PoS economics simulation."""
+
+from model.policy_functions import (
+    p_derive_signals,
+    p_eip1559_rule,
+    p_holder_allocation,
+    p_issuance_rule,
+    p_slashing_rule,
+)
+from model.state_update_functions import (
+    s_base_fee,
+    s_circulating_supply,
+    s_cumulative_burned,
+    s_cumulative_issuance,
+    s_cumulative_priority_fees,
+    s_cumulative_slashing,
+    s_epoch,
+    s_epoch_burn,
+    s_epoch_issuance,
+    s_epoch_priority_fees,
+    s_epoch_slashing,
+    s_eth_migration,
+    s_gas_used,
+    s_market_expectation,
+    s_net_yield,
+    s_pending_entries,
+    s_pending_exits,
+    s_slashed_validators,
+    s_staked_supply,
+    s_staking_ratio,
+    s_staking_yield,
+    s_total_supply,
+    s_transitional_supply,
+    s_validator_count,
+)
+
+partial_state_update_blocks = [
+    {
+        "policies": {"derive_signals": p_derive_signals},
+        "variables": {
+            "staking_ratio": s_staking_ratio,
+            "staking_yield": s_staking_yield,
+            "net_yield": s_net_yield,
+            "market_expectation": s_market_expectation,
+        },
+    },
+    {
+        "policies": {
+            "holder_allocation": p_holder_allocation,
+            "issuance_rule": p_issuance_rule,
+            "eip1559_rule": p_eip1559_rule,
+            "slashing_rule": p_slashing_rule,
+        },
+        "variables": {
+            "epoch_issuance": s_epoch_issuance,
+            "epoch_burn": s_epoch_burn,
+            "epoch_priority_fees": s_epoch_priority_fees,
+            "epoch_slashing": s_epoch_slashing,
+            "eth_migration": s_eth_migration,
+            "slashed_validators": s_slashed_validators,
+            "base_fee": s_base_fee,
+            "gas_used": s_gas_used,
+            "total_supply": s_total_supply,
+            "staked_supply": s_staked_supply,
+            "circulating_supply": s_circulating_supply,
+            "transitional_supply": s_transitional_supply,
+            "validator_count": s_validator_count,
+            "pending_entries": s_pending_entries,
+            "pending_exits": s_pending_exits,
+            "cumulative_issuance": s_cumulative_issuance,
+            "cumulative_priority_fees": s_cumulative_priority_fees,
+            "cumulative_slashing": s_cumulative_slashing,
+            "cumulative_burned": s_cumulative_burned,
+            "epoch": s_epoch,
+        },
+    },
+]

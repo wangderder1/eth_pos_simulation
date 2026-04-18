@@ -1,0 +1,28 @@
+"""Initial state for the Ethereum PoS economics simulation."""
+
+initial_state = {
+    "total_supply": 120_200_000.0,
+    "staked_supply": 18_000_000.0,
+    "circulating_supply": 101_500_000.0,
+    "transitional_supply": 700_000.0,
+    "cumulative_burned": 0.0,
+    "base_fee": 30.0,
+    "gas_used": 15_000_000.0,
+    "validator_count": 562_500,
+    "pending_entries": 0,
+    "pending_exits": 0,
+    "cumulative_issuance": 0.0,
+    "cumulative_priority_fees": 0.0,
+    "cumulative_slashing": 0.0,
+    "staking_ratio": 18_000_000.0 / 120_200_000.0,
+    "staking_yield": 0.0,
+    "net_yield": 0.0,
+    "market_expectation": 0.0,
+    "epoch_issuance": 0.0,
+    "epoch_burn": 0.0,
+    "epoch_priority_fees": 0.0,
+    "epoch_slashing": 0.0,
+    "eth_migration": 0.0,
+    "slashed_validators": 0,
+    "epoch": 0,
+}
